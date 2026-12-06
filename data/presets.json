@@ -1,0 +1,5 @@
+[
+  { "id": "sunday-breakfast", "name": "Sunday Breakfast Box", "size": 3, "jars": ["buttermilk-biscuits", "country-gravy", "buttermilk-pancake"] },
+  { "id": "comfort-supper", "name": "Comfort Supper Box", "size": 4, "jars": ["creamy-garlic-pasta", "sloppy-joe", "cornbread", "cream-of-everything"] },
+  { "id": "pantry-starter", "name": "Pantry Starter Box", "size": 6, "jars": ["chicken-style-bouillon", "beef-bouillon", "cream-of-everything", "country-gravy", "buttermilk-biscuits", "cornbread"] }
+]

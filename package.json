@@ -1,0 +1,12 @@
+{
+  "name": "cosmic-cowboy-gift-box",
+  "version": "1.0.0",
+  "description": "Build a 3, 4 or 6-jar Cosmic Cowboy gift box, add a note, and make a printable or shareable gift card and order note. No checkout.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/gift.test.js",
+    "test:browser": "node tests/browser.test.js",
+    "serve": "python3 -m http.server 8080"
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cosmic Cowboy Gift Box Builder</title>
+<meta name="description" content="Pick Cosmic Cowboy dry-mix jars for a 3, 4 or 6-jar gift box, add a note, and make a printable gift card or order note.">
+<meta name="theme-color" content="#0b1230">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img class="logo" src="assets/logo.png" alt="Cosmic Cowboy logo: a cowboy on a cow under a UFO">
+    <p class="eyebrow">Cosmic Cowboy · Homestead Goods</p>
+    <h1>Gift Box Builder</h1>
+    <p class="lede">Choose a box, fill it with jars, add a note, and make a gift card to print or share. This builds a note only: there is no checkout and no payment.</p>
+  </header>
+  <main>
+    <section class="card gold" aria-labelledby="s1">
+      <h2 id="s1">1. Pick a box</h2>
+      <div class="seg" role="group" aria-label="Box size" id="sizeSeg">
+        <button type="button" data-size="3" aria-pressed="true">3 jars</button>
+        <button type="button" data-size="4" aria-pressed="false">4 jars</button>
+        <button type="button" data-size="6" aria-pressed="false">6 jars</button>
+      </div>
+      <p class="muted small" style="margin:12px 0 4px"><b>Or start from an idea:</b></p>
+      <div class="row" id="presets"></div>
+    </section>
+
+    <section class="card" aria-labelledby="s2">
+      <h2 id="s2">2. Fill your box</h2>
+      <p class="small muted" id="hint" style="margin-top:0">Tap a slot, then tap a jar below. Tap a filled slot to change its size or remove it.</p>
+      <div class="giftbox gold s3" id="box" aria-label="Gift box preview"><div class="slots" id="slots"></div></div>
+      <div id="slotCtl" class="row center hidden" style="margin-top:8px">
+        <label class="small" for="slotSize">Jar size</label>
+        <select id="slotSize" style="width:auto"></select>
+        <button class="btn ghost" id="slotRemove" type="button" style="min-height:40px;padding:6px 12px">Remove jar</button>
+      </div>
+      <p class="small muted" style="text-align:center">8 oz jars fit a gift box best (a tip). <span id="status"></span></p>
+      <h3 style="margin-top:14px">Jars</h3>
+      <div class="jargrid" id="jars"></div>
+    </section>
+
+    <section class="card" aria-labelledby="s3">
+      <h2 id="s3">3. Make it personal</h2>
+      <div class="grid2">
+        <div><label class="field" for="to">To</label><input type="text" id="to" maxlength="30" autocomplete="off" placeholder="Who is it for?"></div>
+        <div><label class="field" for="from">From</label><input type="text" id="from" maxlength="30" autocomplete="off" placeholder="Your name"></div>
+      </div>
+      <label class="field" for="note" style="margin-top:10px">Gift note</label>
+      <textarea id="note" maxlength="200" style="min-height:90px" placeholder="Happy holidays! Enjoy a cozy supper on us."></textarea>
+      <div class="counter"><span id="noteCount">0</span>/200</div>
+      <p class="small muted" style="margin:8px 0 4px">Ribbon color</p>
+      <div class="seg" role="group" aria-label="Ribbon color" id="themeSeg">
+        <button type="button" data-theme="gold" aria-pressed="true">Gold</button>
+        <button type="button" data-theme="orange" aria-pressed="false">Orange</button>
+        <button type="button" data-theme="cream" aria-pressed="false">Cream</button>
+      </div>
+      <p class="small muted">Names and notes stay in your browser. Nothing is sent anywhere.</p>
+    </section>
+
+    <section class="card gold no-print" aria-labelledby="s4">
+      <h2 id="s4">4. Your gift card and order note</h2>
+      <p class="small" id="errs" role="status"></p>
+      <canvas id="cardCanvas" class="preview" aria-label="Preview of your gift card"></canvas>
+      <div class="row center">
+        <button class="btn" id="shareBtn" type="button">📤 Share card</button>
+        <button class="btn ghost" id="dlBtn" type="button">⬇️ Download card</button>
+        <button class="btn orange" id="printBtn" type="button">🖨️ Print</button>
+        <button class="btn ghost" id="copyBtn" type="button">📋 Copy order note</button>
+      </div>
+      <h3 style="margin-top:16px">Order note</h3>
+      <pre class="note" id="orderNote"></pre>
+      <p class="small muted">Bring or send this note to Cosmic Cowboy to arrange your box. Pickup is in Greendale, Indiana. No prices or payments are shown or taken here.</p>
+    </section>
+
+    <div id="printArea" aria-hidden="true"></div>
+  </main>
+  <footer>
+    <p>Jar names, ingredients and allergens come from the jar labels, and the label is always the final word. Ask about allergens before you gift anything.</p>
+    <p>Cosmic Cowboy · Homestead Goods · Pickup in Greendale, Indiana · <a href="https://bigo47025.github.io/cosmic-cowboy/">Visit the Cosmic Cowboy page</a></p>
+  </footer>
+</div>
+<script src="js/common.js"></script>
+<script src="js/gift-core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
