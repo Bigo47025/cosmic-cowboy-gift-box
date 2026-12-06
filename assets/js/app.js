@@ -1,11 +1,13 @@
 (function () {
   'use strict';
+  // Jar art inside a button is decoration; the button's own label names it.
+  function decor(svg) { return svg.replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'); }
   var $ = CC.$, esc = CC.esc, P = null, PRESETS = [], by = {}, state = CCGift.newState(3), sel = 0, cardTimer;
 
   Promise.all([CC.loadProducts(), fetch('data/presets.json').then(function (r) { return r.json(); })]).then(function (r) {
     P = r[0]; PRESETS = r[1]; P.jars.forEach(function (j) { by[j.id] = j; });
     $('#presets').innerHTML = PRESETS.map(function (p) { return '<button type="button" class="chip btnlike" data-p="' + p.id + '">' + esc(p.name) + ' (' + p.size + ')</button>'; }).join('');
-    $('#jars').innerHTML = P.jars.map(function (j) { return '<button type="button" class="jarbtn" data-j="' + j.id + '" aria-label="Add ' + esc(j.name) + '">' + CC.jarSVG(j) + '<span>' + esc(j.name) + '</span></button>'; }).join('');
+    $('#jars').innerHTML = P.jars.map(function (j) { return '<button type="button" class="jarbtn" data-j="' + j.id + '" aria-label="Add ' + esc(j.name) + '">' + decor(CC.jarSVG(j)) + '<span>' + esc(j.name) + '</span></button>'; }).join('');
     render();
   }).catch(function (e) { $('#status').textContent = 'Could not load jar data: ' + e.message; });
 
@@ -40,8 +42,8 @@
     var box = $('#box'); box.className = 'giftbox ' + state.theme + ' s' + state.size;
     $('#slots').innerHTML = state.slots.map(function (s, i) {
       var j = s && by[s.id];
-      return '<button type="button" class="slot" data-i="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="' + (j ? 'Slot ' + (i + 1) + ': ' + esc(j.name) + ', ' + esc(s.size) : 'Slot ' + (i + 1) + ', empty') + '">' +
-        (j ? CC.jarSVG(Object.assign({}, j, { sizes: [s.size] })) + '<span class="nm">' + esc(j.short) + '</span><span class="sz">' + esc(s.size) + '</span>' : '<span style="font-size:1.6rem">＋</span><span class="nm">Add jar</span>') + '</button>';
+      return '<button type="button" class="slot" data-i="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="' + (j ? 'Slot ' + (i + 1) + ': ' + esc(j.short) + ' ' + esc(s.size) + (j.short !== j.name ? ' (' + esc(j.name) + ')' : '') : 'Slot ' + (i + 1) + ': Add jar') + '">' +
+        (j ? decor(CC.jarSVG(Object.assign({}, j, { sizes: [s.size] }))) + '<span class="nm">' + esc(j.short) + '</span><span class="sz">' + esc(s.size) + '</span>' : '<span style="font-size:1.6rem">＋</span><span class="nm">Add jar</span>') + '</button>';
     }).join('');
     var cur = state.slots[sel], ctl = $('#slotCtl');
     if (cur) {

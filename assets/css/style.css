@@ -147,3 +147,14 @@ pre.note { white-space: pre-wrap; background: #080d27; border: 1px solid #36449a
   #printArea .note-quote { font-style: italic; font-size: 1.15rem; border-left: 4px solid #e0803a; padding-left: 12px; margin: 14px 0; white-space: pre-wrap; }
   #printArea pre { white-space: pre-wrap; font: 11pt/1.4 Georgia, serif; }
 }
+
+/* Layout stability: reserve the first screen so content drawn by JavaScript does not push the footer up and down (CLS). */
+main{min-height:100vh;min-height:100svh}
+
+/* Layout stability: hold room for the parts drawn after the product list loads, so the page does not jump (CLS). */
+#slots:empty { min-height: 118px; }
+#presets:empty { min-height: 145px; }
+#jars:empty { min-height: 760px; }
+@media (min-width: 400px) { #jars:empty { min-height: 504px; } }
+@media (min-width: 600px) { #jars:empty { min-height: 376px; } #presets:empty { min-height: 43px; } }
+@media (min-width: 900px) { #jars:empty { min-height: 248px; } }
