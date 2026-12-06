@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert/strict');
-const G = require('../js/gift-core.js'), P = require('../data/products.json'), presets = require('../data/presets.json');
+const G = require('../assets/js/gift-core.js'), P = require('../data/products.json'), presets = require('../data/presets.json');
 const jar = id => P.jars.find(j => j.id === id);
 
 test('presets only use real jars and fit their box', () => {
