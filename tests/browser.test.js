@@ -12,7 +12,7 @@ const server = () => new Promise(res => { const s = http.createServer((q, r) => 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
-  const s = await server(), base = 'http://localhost:' + s.address().port + '/';
+  const s = await server(), base = process.env.LIVE_URL || ('http://localhost:' + s.address().port + '/');
   const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-gpu'] });
   for (const vp of [{ name: 'phone', width: 390, height: 844, mobile: true }, { name: 'desktop', width: 1280, height: 900 }]) {
     console.log('\n== ' + vp.name);
